@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#120a1e">
-  <meta name="description" content="Army Surge: Zombie Siege is a free crowd-runner for Android. Pick the right gates to grow your army, blast through zombie hordes and defeat giant monster bosses across a 300-level campaign.">
+  <meta name="theme-color" content="#0b1f5c">
+  <meta name="description" content="Army Surge: Zombie Siege is a free crowd-runner for Android. Pick the right gates to grow your army, blast through zombie hordes, win army-versus-army clashes and defeat giant monster bosses across 3000 levels and 12 worlds.">
   <meta property="og:title" content="Army Surge: Zombie Siege">
-  <meta property="og:description" content="Grow your army through math gates, mow down zombie hordes and topple giant monsters. 300 levels, 13 units, Daily Challenge, Endless and Boss Rush.">
+  <meta property="og:description" content="Grow your army through math gates, crush zombie hordes and topple giant monsters. 3000 levels, 12 worlds, a base to build and 5 game modes.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://littlejoygames.github.io/armysurge/">
   <meta property="og:image" content="https://littlejoygames.github.io/armysurge/assets/og-card.png">
@@ -16,19 +16,19 @@
   <link rel="icon" href="assets/icon-192.png">
   <title>Army Surge: Zombie Siege | Free Android Game</title>
   <style>
-    /* Army Surge: hot orange and toxic green on a dusk-purple battlefield */
+    /* Army Surge: the game's own rule. Blue is us, red is them, on a deep-blue field. */
     :root {
-      --night: #120a1e;
-      --deep: #1b1030;
-      --panel: #221638;
-      --line: #3a2a58;
-      --fire: #ff7a2a;
+      --night: #081640;
+      --deep: #0d2468;
+      --panel: #12307f;
+      --line: #2a55b8;
+      --fire: #ff3b5c;
       --gold: #ffd23f;
-      --toxic: #7ce04a;
+      --toxic: #35c06f;
       --blue: #2d9cff;
       --red: #ff3b5c;
-      --text: #f6f1ff;
-      --dim: #b9aed6;
+      --text: #f2f6ff;
+      --dim: #b4c6ee;
       --display: Bahnschrift, "Arial Black", Impact, system-ui, sans-serif;
     }
     * { box-sizing: border-box; }
@@ -46,13 +46,13 @@
     .hero {
       padding: 64px 0 88px;
       background:
-        radial-gradient(760px 420px at 80% 0%, rgba(255, 122, 42, .35), transparent 62%),
-        radial-gradient(600px 420px at 0% 100%, rgba(124, 224, 74, .14), transparent 60%),
-        linear-gradient(180deg, #1c0f33, var(--night));
+        radial-gradient(760px 420px at 80% 0%, rgba(45, 156, 255, .45), transparent 62%),
+        radial-gradient(600px 420px at 0% 100%, rgba(255, 59, 92, .16), transparent 60%),
+        linear-gradient(180deg, #1247c4, var(--night));
     }
     .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
     .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
-    .brand img { width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 6px 24px rgba(255, 122, 42, .4); }
+    .brand img { width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 6px 24px rgba(45, 156, 255, .5); }
     .brand span { color: var(--dim); font-size: .95rem; }
     h1 { font-family: var(--display); font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.02; margin: 0 0 12px; text-transform: uppercase; letter-spacing: .5px; }
     h1 em { font-style: normal; color: var(--gold); }
@@ -75,9 +75,13 @@
     .card h3 { margin: 0 0 6px; font-size: 1.1rem; }
     .card p { margin: 0; color: var(--dim); font-size: .96rem; }
     .card .ic { font-size: 1.6rem; margin-bottom: 8px; }
-    .gallery { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .gallery { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
     .gallery img { border-radius: 14px; border: 1px solid var(--line); }
-    .modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .modes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+    .news { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 28px; margin: 0; padding: 0; list-style: none; }
+    .news li { padding-left: 22px; position: relative; color: var(--dim); }
+    .news li::before { content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: 10px; border-radius: 3px; background: var(--blue); }
+    .news b { color: var(--text); }
     .mode { border-radius: 16px; padding: 18px; background: var(--deep); border-top: 4px solid var(--c); }
     .mode b { display: block; color: var(--c); letter-spacing: .5px; }
     .mode span { color: var(--dim); font-size: .94rem; }
@@ -90,6 +94,7 @@
       .hero-grid { grid-template-columns: 1fr; }
       .features { grid-template-columns: 1fr 1fr; }
       .gallery { grid-template-columns: repeat(3, 1fr); }
+      .news { grid-template-columns: 1fr; }
       .modes { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 520px) {
@@ -107,13 +112,13 @@
         <span class="tag">ZOMBIE SIEGE</span>
         <h1>Army <em>Surge</em></h1>
         <p class="lead">Steer your squad through math gates to multiply your army, blast through zombie hordes and
-          bring down giant monster bosses. Every choice counts: pick the right gate, grab the gun upgrade, and
-          survive the siege.</p>
+          bring down the giant monster at the end of the road. 3000 levels, 12 worlds, a base to build, and no two
+          levels in a row that play the same way.</p>
         <span class="soon">&#9654; It is coming</span>
       </div>
       <div class="hero-shots">
-        <img src="assets/shot-horde.jpg" alt="A squad of soldiers shooting at an incoming zombie horde" width="540" height="960">
-        <img src="assets/shot-boss.jpg" alt="The army firing at a giant monster boss" width="540" height="960">
+        <img src="assets/shot-horde.jpg" alt="A blue army firing into a red zombie horde on a pink marsh road" width="540" height="960">
+        <img src="assets/shot-boss.jpg" alt="The army firing at the Slime King, a giant green boss with a crown" width="540" height="960">
       </div>
     </div>
   </header>
@@ -121,27 +126,45 @@
   <section>
     <div class="wrap">
       <h2>Grow. Fight. Survive.</h2>
-      <p class="sub">A crowd runner with real battles at the end of every road.</p>
+      <p class="sub">A crowd runner with a real battle at the end of every road.</p>
       <div class="features">
         <div class="card"><div class="ic">&#10133;</div><h3>Math gates</h3><p>Choose between 2 to 4 gates: add, multiply, or grab coins, a gun upgrade, a shield or a free airstrike instead.</p></div>
-        <div class="card"><div class="ic">&#129503;</div><h3>Zombie hordes</h3><p>Walkers, runners, armoured brutes, exploding bloaters and towering giants come in waves of every shape.</p></div>
-        <div class="card"><div class="ic">&#128126;</div><h3>Giant monsters</h3><p>Six monster bosses that slam, spit, summon and enrage, with mega bosses every 10 levels.</p></div>
+        <div class="card"><div class="ic">&#129503;</div><h3>Zombie hordes</h3><p>Walkers, runners, armoured brutes, exploding bloaters and towering giants. Blue is your army, red is theirs.</p></div>
+        <div class="card"><div class="ic">&#128126;</div><h3>Five kinds of finale</h3><p>Monster bosses, army-versus-army clashes, cannon sieges, hard levels and a mega boss every 10 levels.</p></div>
+        <div class="card"><div class="ic">&#128506;</div><h3>3000 levels, 12 worlds</h3><p>From the ruined city and the frozen pass to the Neon District, Coral Marsh and Obsidian Peak.</p></div>
+        <div class="card"><div class="ic">&#127984;</div><h3>Build your base</h3><p>Five buildings that make your army stronger. The gold mine keeps earning while you are away.</p></div>
         <div class="card"><div class="ic">&#127894;</div><h3>13 army units</h3><p>From the Rookie to the Flame Trooper, Red Titan and Golden Legion, each with its own weapon and look.</p></div>
-        <div class="card"><div class="ic">&#128506;</div><h3>300-level campaign</h3><p>Ten chapters across six battlefields: ruined city, desert, frozen pass, toxic swamp, graveyard and volcano.</p></div>
-        <div class="card"><div class="ic">&#11014;</div><h3>Upgrades &amp; rewards</h3><p>Raise troops, firepower, fire rate and income, and collect daily rewards, lucky spins and bonus chests.</p></div>
       </div>
     </div>
   </section>
 
   <section style="padding-top:0">
     <div class="wrap">
+      <h2>New in version 2.1</h2>
+      <p class="sub">The biggest update so far.</p>
+      <ul class="news">
+        <li><b>A brighter look.</b> A new colour scheme for every world, with a blue army and red enemies that read at a glance.</li>
+        <li><b>3000 levels.</b> Ten times the campaign, in 100 chapters across 12 worlds.</li>
+        <li><b>Something different every level.</b> Nine level themes, including Speed Run, Titan Horde and Glass Cannon, dealt in a new order every ten levels.</li>
+        <li><b>Army clashes and cannon sieges</b> now turn up inside the campaign.</li>
+        <li><b>Your base.</b> Command HQ, Gold Mine, Barracks, Armory and Surge Lab.</li>
+        <li><b>A gentler start.</b> The first screen is just PLAY, and one new feature unlocks with each level you clear.</li>
+        <li><b>No lives, no daily limit.</b> Play as many levels as you like.</li>
+        <li><b>A new icon.</b> Look for the three blue troopers.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
       <h2>Game modes</h2>
-      <p class="sub">When the campaign rests for the day, the fight goes on.</p>
+      <p class="sub">Five ways to fight.</p>
       <div class="modes">
-        <div class="mode" style="--c:#2d9cff"><b>CAMPAIGN</b><span>300 levels with themed Rush, Gauntlet, Treasure, Elite and Night Raid stages.</span></div>
-        <div class="mode" style="--c:#ffc21a"><b>DAILY CHALLENGE</b><span>A new twist every day, from Titan Horde to Glass Cannon.</span></div>
+        <div class="mode" style="--c:#2d9cff"><b>CAMPAIGN</b><span>3000 levels with Rush, Gauntlet, Treasure, Speed Run, Titan Horde, Glass Cannon, Elite and Night Raid themes.</span></div>
+        <div class="mode" style="--c:#ffc21a"><b>DAILY CHALLENGE</b><span>A new twist every day, from Gold Rush to Nightmare.</span></div>
         <div class="mode" style="--c:#35c06f"><b>ENDLESS</b><span>Stage after stage, each harder than the last. How far can you go?</span></div>
-        <div class="mode" style="--c:#ff4d4d"><b>BOSS RUSH</b><span>Monster after monster with no breaks in between.</span></div>
+        <div class="mode" style="--c:#ff4d6d"><b>BOSS RUSH</b><span>Monster after monster with no breaks in between.</span></div>
+        <div class="mode" style="--c:#d63cff"><b>CANNON SIEGE</b><span>Aim the cannon, multiply the stream and break the enemy base.</span></div>
       </div>
     </div>
   </section>
@@ -150,11 +173,12 @@
     <div class="wrap">
       <h2>Screenshots</h2>
       <div class="gallery">
-        <img src="assets/shot-title.jpg" alt="Home screen with upgrades" loading="lazy" width="540" height="960">
-        <img src="assets/shot-gates.jpg" alt="A row of gates including a shield gate" loading="lazy" width="540" height="960">
-        <img src="assets/shot-death.jpg" alt="A boss exploding as it is defeated" loading="lazy" width="540" height="960">
-        <img src="assets/shot-squad.jpg" alt="The squad screen with army units" loading="lazy" width="540" height="960">
-        <img src="assets/shot-modes.jpg" alt="The game modes screen" loading="lazy" width="540" height="960">
+        <img src="assets/shot-gates.jpg" alt="The army approaching two blue gates on a snowy road" loading="lazy" width="540" height="960">
+        <img src="assets/shot-clash.jpg" alt="A rival horde warning before an army-versus-army clash in the Neon District" loading="lazy" width="540" height="960">
+        <img src="assets/shot-siege.jpg" alt="A cannon siege level with rows of gates" loading="lazy" width="540" height="960">
+        <img src="assets/shot-neon.jpg" alt="The army fighting through the Neon District at night" loading="lazy" width="540" height="960">
+        <img src="assets/shot-base.jpg" alt="The base screen with five buildings and the gold mine" loading="lazy" width="540" height="960">
+        <img src="assets/shot-modes.jpg" alt="The game modes screen with five modes" loading="lazy" width="540" height="960">
       </div>
     </div>
   </section>

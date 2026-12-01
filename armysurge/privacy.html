@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="index, follow">
-  <meta name="description" content="Privacy Policy for Army Surge: Zombie Siege — what data the game collects, how ads work, and how to control your choices.">
+  <meta name="description" content="Privacy Policy for Army Surge: Zombie Siege — what data the game collects, how ads, analytics and crash reporting work, and how to control your choices.">
   <title>Privacy Policy for Army Surge</title>
   <style>
     body {
@@ -18,6 +18,7 @@
       line-height: 1.5;
       overflow-wrap: break-word;
     }
+    h3 { margin-top: 20px; margin-bottom: 10px; font-size: 1.15em; font-weight: 600; }
     h1, h2 {
       margin-top: 24px;
       margin-bottom: 16px;
@@ -56,11 +57,12 @@
 
   <h1>Privacy Policy for Army Surge</h1>
   <p class="meta">Applies to the Android app <strong>Army Surge: Zombie Siege</strong> (package <code>com.littlejoygames.armysurge</code>).<br>
-  Last updated: 30 October 2026</p>
+  Last updated: 1 December 2026</p>
 
   <p>Army Surge is a single-player arcade game. There is no account, no login, no chat and no
   social feature, and the game has no backend server of its own. This policy explains the data
-  handled by the game and by the Google advertising and consent services it uses.</p>
+  handled by the game and by the Google advertising, consent, analytics and crash-reporting services
+  it uses.</p>
 
   <h2>Who we are</h2>
   <p>Army Surge is developed and published by LittleJoy Games, an independent developer,
@@ -79,9 +81,10 @@
   It never leaves your phone except through Android's own backup feature, if you have that enabled
   in your Google account settings. This includes:</p>
   <ul>
-    <li>Campaign level reached, lives and the time until the next life refills</li>
-    <li>Coins, gems, airstrikes, boosts, army units and upgrade levels</li>
-    <li>Daily reward, lucky spin, daily challenge and game mode records (such as your best Endless stage)</li>
+    <li>Campaign level reached and the stars earned on each level</li>
+    <li>Coins, gems, airstrikes, boosts, army units, upgrade levels and your base buildings</li>
+    <li>Daily reward, lucky spin, daily goals, daily challenge and game mode records (such as your best Endless stage)</li>
+    <li>Which menu features you have unlocked and opened</li>
     <li>Statistics such as zombies defeated and your biggest army</li>
     <li>Music, sound, vibration and HD effects settings</li>
     <li>Counters used to pace ads and daily limits, such as how many rewarded ads you watched today</li>
@@ -125,10 +128,42 @@
   <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites or apps that use our services</a>
   and in the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</p>
 
-  <h2>Analytics</h2>
-  <p>This version of Army Surge does not include an analytics or crash-reporting service. If we add
-  one in a future update, we will describe it here and update the date at the top of this page
-  before that version is released.</p>
+  <h2>Analytics and crash reporting</h2>
+  <p>From version 2.1.1, Army Surge uses <strong>Google Firebase Analytics</strong> and
+  <strong>Firebase Crashlytics</strong> to understand how the game is played and to diagnose
+  crashes.</p>
+  <h3>What is collected</h3>
+  <ul>
+    <li><strong>Gameplay events:</strong> screens opened, levels started and finished (level number,
+    game mode, whether it was won, how long it took, army size, stars and where a lost run ended),
+    which power was picked, and which menu features were unlocked and opened.</li>
+    <li><strong>In-game economy events:</strong> coins and gems earned and spent, upgrades and base
+    buildings bought, and gold-mine collections. These are virtual currencies with no real-world value
+    and cannot be bought with money.</li>
+    <li><strong>Advertising events:</strong> when a rewarded or interstitial ad is requested,
+    completed or fails, the estimated revenue of an ad shown, and the outcome of the consent
+    prompt.</li>
+    <li><strong>Crash reports:</strong> the stack trace, device model and OS version, and a short note
+    of what the game was doing.</li>
+    <li>Two <strong>progress values</strong> attached to those events: your campaign level and your
+    base level.</li>
+    <li>A <strong>Firebase app instance ID</strong>, which groups events into sessions. It is not your
+    name, email or account, and it resets if you reinstall the game or clear its data.</li>
+  </ul>
+  <h3>What is not collected</h3>
+  <ul>
+    <li>We do not collect your name, email address, phone number, contacts, photos, files or precise
+    location.</li>
+    <li>There is no account system and no player database on our servers.</li>
+  </ul>
+  <h3>How to stop it</h3>
+  <p>The game does not currently have an in-game switch for analytics. Clearing Army Surge's storage
+  in Android settings or uninstalling the app resets the Firebase app instance ID and stops further
+  collection from that installation. You can also write to us at the address below and we will ask
+  Google to delete the analytics data tied to your installation.</p>
+  <h3>Retention</h3>
+  <p>Analytics data is retained by Google for up to 14 months; crash reports for up to 90 days. See
+  <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">https://firebase.google.com/support/privacy</a>.</p>
 
   <h2>Your choices and consent</h2>
   <p><strong>Consent for personalised ads.</strong> Where required by law (for example in the
@@ -143,8 +178,8 @@
   personalised advertising across all apps; you will still see ads, but non-personalised ones.</p>
 
   <p><strong>Rewarded ads are optional.</strong> Rewarded ads grant extras such as bonus coins,
-  revives, reinforcements, boosts and instant life refills. Lives also refill over time, so the
-  campaign can always be continued without watching an ad.</p>
+  revives, reinforcements, boosts and a doubled gold-mine collection. There are no lives and no daily
+  level limit, so the campaign can always be continued without watching an ad.</p>
 
   <p><strong>Removing local data.</strong> You can clear Army Surge's storage in Android settings,
   use <em>Settings &rarr; Reset Progress</em> inside the game, or uninstall the app. Android or Google
@@ -154,14 +189,15 @@
   <ul>
     <li><strong>Consent</strong> — for personalised advertising and any associated profiling, given
     through the consent message described above and withdrawable at any time.</li>
-    <li><strong>Legitimate interests</strong> — where permitted, for non-personalised advertising
-    and fraud and invalid-traffic prevention.</li>
+    <li><strong>Legitimate interests</strong> — where permitted, for non-personalised advertising,
+    fraud and invalid-traffic prevention, and for the analytics and crash reporting described above,
+    which we use to fix problems and improve the game.</li>
   </ul>
 
   <h2>Data retention</h2>
   <p>Game progress remains on your device until you clear app storage or uninstall the app, subject
   to Android backup. Advertising information is retained by Google under the retention settings and
-  schedules applicable to AdMob. We do not operate our own player-account database.</p>
+  schedules applicable to AdMob; analytics and crash data as described in the analytics section above. We do not operate our own player-account database.</p>
 
   <h2>Your rights</h2>
   <p>Depending on where you live, you may have the right to access, correct, delete or restrict
@@ -171,7 +207,7 @@
   <strong>gameslittlejoy@gmail.com</strong>.</p>
 
   <h2>International transfers</h2>
-  <p>Google may process advertising data on servers in a number of countries including the United
+  <p>Google may process advertising, analytics and crash data on servers in a number of countries including the United
   States. Those transfers are governed by Google's safeguards, including Standard Contractual
   Clauses where applicable.</p>
 
