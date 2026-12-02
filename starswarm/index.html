@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#140a3a">
+  <meta name="description" content="Star Swarm: Space Survivors is an upcoming free survival shooter for Android. Fly through endless alien swarms, pick weapon upgrades as you level up, evolve super weapons and defeat giant bosses. Coming soon to Google Play.">
+  <meta property="og:title" content="Star Swarm: Space Survivors (coming soon)">
+  <meta property="og:description" content="Survive the alien swarm, level up with weapon cards, evolve super weapons and beat the boss. Coming soon to Google Play.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://littlejoygames.github.io/starswarm/">
+  <meta property="og:image" content="https://littlejoygames.github.io/starswarm/assets/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://littlejoygames.github.io/starswarm/assets/og-card.png">
+  <link rel="canonical" href="https://littlejoygames.github.io/starswarm/">
+  <link rel="icon" href="assets/icon-192.png">
+  <title>Star Swarm: Space Survivors | Coming Soon to Android</title>
+  <style>
+    /* Star Swarm: a cyan ship against a magenta-and-violet swarm. */
+    :root {
+      --night: #0e0628;
+      --deep: #1a0d45;
+      --panel: #221257;
+      --line: #43308f;
+      --pink: #ff4dd8;
+      --cyan: #2bd0ff;
+      --gold: #ffd23f;
+      --violet: #9a5cff;
+      --text: #f6f2ff;
+      --dim: #c0b4ea;
+      --display: Bahnschrift, "Arial Black", Impact, system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text); background: var(--night);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6; overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { width: min(1080px, calc(100% - 32px)); margin-inline: auto; }
+
+    .hero {
+      padding: 64px 0 88px;
+      background:
+        radial-gradient(760px 420px at 80% 0%, rgba(255, 77, 216, .38), transparent 62%),
+        radial-gradient(600px 420px at 0% 100%, rgba(43, 208, 255, .18), transparent 60%),
+        linear-gradient(180deg, #4a1aa8, var(--night));
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .brand img { width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 6px 24px rgba(255, 77, 216, .5); }
+    .brand span { color: var(--dim); font-size: .95rem; }
+    h1 { font-family: var(--display); font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.02; margin: 0 0 12px; text-transform: uppercase; letter-spacing: .5px; }
+    h1 em { font-style: normal; color: var(--pink); }
+    .tag { display: inline-block; background: var(--violet); color: #fff; font-weight: 700; padding: 4px 12px; border-radius: 8px; font-size: .9rem; letter-spacing: 1px; }
+    .lead { color: var(--dim); font-size: 1.12rem; max-width: 34em; margin: 18px 0 26px; }
+    .soon {
+      display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 14px;
+      background: linear-gradient(180deg, #ffd84d, #e08a00); color: #2a1a00; font-weight: 800; font-size: 1.05rem;
+      box-shadow: 0 8px 24px rgba(255, 176, 32, .35);
+    }
+    .note { color: var(--dim); font-size: .92rem; margin: 14px 0 0; }
+    .hero-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .hero-shots img { border-radius: 18px; border: 2px solid var(--line); box-shadow: 0 16px 40px rgba(0, 0, 0, .5); }
+    .hero-shots img:nth-child(2) { margin-top: 42px; }
+
+    section { padding: 64px 0; }
+    h2 { font-family: var(--display); text-transform: uppercase; font-size: clamp(1.6rem, 3.6vw, 2.2rem); margin: 0 0 8px; }
+    .sub { color: var(--dim); margin: 0 0 28px; }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+    .card h3 { margin: 0 0 6px; font-size: 1.1rem; }
+    .card p { margin: 0; color: var(--dim); font-size: .96rem; }
+    .card .ic { font-size: 1.6rem; margin-bottom: 8px; }
+    .gallery { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+    .gallery img { border-radius: 14px; border: 1px solid var(--line); }
+    .modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .mode { border-radius: 16px; padding: 18px; background: var(--deep); border-top: 4px solid var(--c); }
+    .mode b { display: block; color: var(--c); letter-spacing: .5px; }
+    .mode span { color: var(--dim); font-size: .94rem; }
+
+    footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--dim); font-size: .92rem; }
+    .foot-row { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .foot-links { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .features { grid-template-columns: 1fr 1fr; }
+      .gallery { grid-template-columns: repeat(3, 1fr); }
+      .modes { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px) {
+      .features, .modes { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <a class="brand" href="../"><img src="assets/icon-192.png" alt="Star Swarm icon"><span>LittleJoy Games</span></a>
+        <span class="tag">SPACE SURVIVORS</span>
+        <h1>Star <em>Swarm</em></h1>
+        <p class="lead">Our next game is on its way. Fly one ship against thousands of aliens, grab crystals to level
+          up, pick a new weapon or upgrade every level, and evolve them into super weapons before the boss warps in.
+          A one-thumb survival shooter with more bullets on screen than ever.</p>
+        <span class="soon">&#9654; It is coming</span>
+        <p class="note">Star Swarm is an upcoming game. It is not on Google Play yet. Come back soon!</p>
+      </div>
+      <div class="hero-shots">
+        <img src="assets/shot-swarm.jpg" alt="The ship surrounded by a huge swarm of glowing aliens" width="540" height="960">
+        <img src="assets/shot-levelup.jpg" alt="The level-up screen offering three upgrade cards" width="540" height="960">
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <h2>Survive. Level up. Evolve.</h2>
+      <p class="sub">A survival shooter where every run builds a different arsenal.</p>
+      <div class="features">
+        <div class="card"><div class="ic">&#128377;</div><h3>One-thumb controls</h3><p>Drag anywhere to fly. Every weapon fires on its own, so you can focus on dodging and collecting.</p></div>
+        <div class="card"><div class="ic">&#128126;</div><h3>Endless swarms</h3><p>Hundreds of aliens at once: chasers, dashers, shooters, brutes, splitters and bombers, plus surprise ambushes.</p></div>
+        <div class="card"><div class="ic">&#127183;</div><h3>Level-up cards</h3><p>Every level offers three choices: a new weapon, a stronger one, or a passive boost.</p></div>
+        <div class="card"><div class="ic">&#9889;</div><h3>Weapon evolutions</h3><p>Max a weapon and pair it with the right boost to evolve it into Bullet Hurricane, Saw Galaxy, Thunderstorm and more.</p></div>
+        <div class="card"><div class="ic">&#128081;</div><h3>Bosses and elites</h3><p>Elites drop treasure chests, and every stage ends with a boss that fills the screen with bullet patterns.</p></div>
+        <div class="card"><div class="ic">&#128640;</div><h3>Ships and upgrades</h3><p>Five ships with their own starting weapon, plus permanent upgrades that make every run stronger.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2>What's inside</h2>
+      <p class="sub">Short runs, big explosions.</p>
+      <div class="modes">
+        <div class="mode" style="--c:#ff4dd8"><b>60 STAGES</b><span>Ten space sectors, each 2 to 5 minutes long, ending in a boss fight.</span></div>
+        <div class="mode" style="--c:#2bd0ff"><b>7 WEAPONS</b><span>Blaster, Spread Cannon, Missiles, Plasma Saws, Lightning, Nova Pulse and Bullet Vortex.</span></div>
+        <div class="mode" style="--c:#ffd23f"><b>7 EVOLUTIONS</b><span>Every weapon has a super form waiting to be unlocked.</span></div>
+        <div class="mode" style="--c:#3dff9a"><b>DAILY REWARDS</b><span>Come back every day for coins and gems.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2>Screenshots</h2>
+      <p class="sub">From the current test build. The final game may look a little different.</p>
+      <div class="gallery">
+        <img src="assets/shot-title.jpg" alt="The Star Swarm title screen" loading="lazy" width="540" height="960">
+        <img src="assets/shot-swarm.jpg" alt="A dense alien swarm closing in on the ship" loading="lazy" width="540" height="960">
+        <img src="assets/shot-chest.jpg" alt="A treasure chest opening with a weapon upgrade" loading="lazy" width="540" height="960">
+        <img src="assets/shot-evolved.jpg" alt="Evolved weapons filling the screen with bullets" loading="lazy" width="540" height="960">
+        <img src="assets/shot-boss.jpg" alt="Fighting the Hive Queen boss" loading="lazy" width="540" height="960">
+        <img src="assets/shot-results.jpg" alt="The victory screen with stars and coins" loading="lazy" width="540" height="960">
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>
+        <strong style="color:var(--text)">Star Swarm</strong> — Space Survivors (coming soon)<br>
+        &copy; 2026 LittleJoy Games. Free to play, contains ads.
+      </div>
+      <nav class="foot-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="../starassault/">Star Assault</a>
+        <a href="../armysurge/">Army Surge</a>
+        <a href="../blockvault/">Block Vault</a>
+        <a href="mailto:gameslittlejoy@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>
