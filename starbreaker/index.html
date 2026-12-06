@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2a1460">
+  <meta name="description" content="Star Breaker is an upcoming free 3D physics game for Android. Aim the cannon, fire and knock towers of glass, wood and stone off the platform across 600 levels, boss towers, daily missions and an Endless mode.">
+  <meta property="og:title" content="Star Breaker">
+  <meta property="og:description" content="Aim. Fire. Bring it all down. A 3D physics cannon game with 600 levels, 24 tower shapes, boss towers, daily missions and Endless mode.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://littlejoygames.github.io/starbreaker/">
+  <meta property="og:image" content="https://littlejoygames.github.io/starbreaker/assets/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://littlejoygames.github.io/starbreaker/assets/og-card.png">
+  <link rel="canonical" href="https://littlejoygames.github.io/starbreaker/">
+  <link rel="icon" href="assets/icon-192.png">
+  <title>Star Breaker | Free Android Game, coming soon</title>
+  <style>
+    /* Star Breaker: candy-coloured glass on a violet sky. */
+    :root {
+      --night: #1a0c40;
+      --deep: #2a1460;
+      --panel: #3a2466;
+      --line: #6a4bb5;
+      --pink: #ff6fd6;
+      --gold: #ffe07a;
+      --mint: #3dff9a;
+      --aqua: #4fd8ff;
+      --text: #f6f1ff;
+      --dim: #cbbdf0;
+      --display: Bahnschrift, "Arial Black", Impact, system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text); background: var(--night);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6; overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { width: min(1080px, calc(100% - 32px)); margin-inline: auto; }
+
+    .hero {
+      padding: 64px 0 88px;
+      background:
+        radial-gradient(760px 420px at 80% 0%, rgba(255, 111, 214, .45), transparent 62%),
+        radial-gradient(600px 420px at 0% 100%, rgba(79, 216, 255, .18), transparent 60%),
+        linear-gradient(180deg, #7c4dff, var(--night));
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .brand img { width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 6px 24px rgba(255, 111, 214, .5); }
+    .brand span { color: var(--dim); font-size: .95rem; }
+    h1 { font-family: var(--display); font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.02; margin: 0 0 12px; text-transform: uppercase; letter-spacing: .5px; }
+    h1 em { font-style: normal; color: var(--gold); }
+    .tag { display: inline-block; background: var(--pink); color: #2a0a3a; font-weight: 700; padding: 4px 12px; border-radius: 8px; font-size: .9rem; letter-spacing: 1px; }
+    .lead { color: var(--dim); font-size: 1.12rem; max-width: 34em; margin: 18px 0 26px; }
+    .soon {
+      display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 14px;
+      background: linear-gradient(180deg, #ffd84d, #e08a00); color: #2a1a00; font-weight: 800; font-size: 1.05rem;
+      box-shadow: 0 8px 24px rgba(255, 176, 32, .35);
+    }
+    .hero-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .hero-shots img { border-radius: 18px; border: 2px solid var(--line); box-shadow: 0 16px 40px rgba(0, 0, 0, .5); }
+    .hero-shots img:nth-child(2) { margin-top: 42px; }
+
+    section { padding: 64px 0; }
+    h2 { font-family: var(--display); text-transform: uppercase; font-size: clamp(1.6rem, 3.6vw, 2.2rem); margin: 0 0 8px; }
+    .sub { color: var(--dim); margin: 0 0 28px; }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+    .card h3 { margin: 0 0 6px; font-size: 1.1rem; }
+    .card p { margin: 0; color: var(--dim); font-size: .96rem; }
+    .card .ic { font-size: 1.6rem; margin-bottom: 8px; }
+    .gallery { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+    .gallery img { border-radius: 14px; border: 1px solid var(--line); }
+    .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .mode { border-radius: 16px; padding: 18px; background: var(--deep); border-top: 4px solid var(--c); }
+    .mode b { display: block; color: var(--c); letter-spacing: .5px; }
+    .mode span { color: var(--dim); font-size: .94rem; }
+
+    footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--dim); font-size: .92rem; }
+    .foot-row { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .foot-links { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .features { grid-template-columns: 1fr 1fr; }
+      .gallery { grid-template-columns: repeat(3, 1fr); }
+      .modes { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .features { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <a class="brand" href="../"><img src="assets/icon-192.png" alt="Star Breaker icon"><span>LittleJoy Games</span></a>
+        <span class="tag">3D PHYSICS CANNON</span>
+        <h1>Star <em>Breaker</em></h1>
+        <p class="lead">Touch to aim, release to fire. Knock towers of glass, wood and stone off a floating platform
+          before your cannonballs run out. 600 levels, 24 tower shapes, boss towers with a crown to topple, daily
+          missions and an Endless mode.</p>
+        <span class="soon">&#9654; It is coming</span>
+      </div>
+      <div class="hero-shots">
+        <img src="assets/shot-smash.jpg" alt="A cannon firing at a collapsing tower of coloured blocks with an AWESOME combo call-out" width="540" height="960">
+        <img src="assets/shot-boss.jpg" alt="A boss tower of round columns with a golden crown block on top" width="540" height="960">
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <h2>Aim. Fire. Bring it all down.</h2>
+      <p class="sub">Every tower is a real physics structure, so no two collapses are the same.</p>
+      <div class="features">
+        <div class="card"><div class="ic">&#127919;</div><h3>One-finger aiming</h3><p>A dotted arc shows where the ball will fly. Lift your finger to fire.</p></div>
+        <div class="card"><div class="ic">&#129521;</div><h3>Bricks that behave</h3><p>Light wood, heavy stone, slippery ice, TNT that chains, bubbles that pop, ball crates and bolted-down anchors.</p></div>
+        <div class="card"><div class="ic">&#128081;</div><h3>Boss towers</h3><p>Every tenth level is a four-tower boss. It is not down until its crown is.</p></div>
+        <div class="card"><div class="ic">&#127959;</div><h3>600 levels, 24 shapes</h3><p>Castles, pagodas, barrel racks, seesaws, lighthouses and houses of cards, with three towers in every level.</p></div>
+        <div class="card"><div class="ic">&#128163;</div><h3>Power-ups and bombs</h3><p>Pick a boost each level: heavy shots, big shots, scatter shots, extra balls or bombs you load by hand.</p></div>
+        <div class="card"><div class="ic">&#128296;</div><h3>8 cannons to forge</h3><p>Unlock new cannons, forge them stronger and buy permanent upgrades with the coins you earn.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2>Ways to play</h2>
+      <p class="sub">Something to do every day.</p>
+      <div class="modes">
+        <div class="mode" style="--c:#ff6fd6"><b>CAMPAIGN</b><span>600 levels across 12 worlds, with moving shields, windmill blades and walled platforms later on.</span></div>
+        <div class="mode" style="--c:#4fd8ff"><b>ENDLESS</b><span>Towers keep coming, heavier each time, until the balls run out. Beat your best run.</span></div>
+        <div class="mode" style="--c:#3dff9a"><b>DAILY MISSIONS</b><span>Three new goals a day and a bonus for finishing all three.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2>Screenshots</h2>
+      <div class="gallery">
+        <img src="assets/shot-combo.jpg" alt="A boss tower falling apart during an AWESOME combo" loading="lazy" width="540" height="960">
+        <img src="assets/shot-powerup.jpg" alt="The power-up screen offering Big Shot, Extra Balls and Fast Shot" loading="lazy" width="540" height="960">
+        <img src="assets/shot-endless.jpg" alt="Endless mode with a wall of stone, wood and glass bricks" loading="lazy" width="540" height="960">
+        <img src="assets/shot-menu.jpg" alt="The title screen showing the next level's tower" loading="lazy" width="540" height="960">
+        <img src="assets/shot-cannons.jpg" alt="The cannons screen with eight cannons to unlock and forge" loading="lazy" width="540" height="960">
+        <img src="assets/shot-missions.jpg" alt="The daily missions screen with three missions and a bonus" loading="lazy" width="540" height="960">
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>
+        <strong style="color:var(--text)">Star Breaker</strong><br>
+        &copy; 2026 LittleJoy Games. Free to play, contains ads.
+      </div>
+      <nav class="foot-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="../blockvault/">Block Vault</a>
+        <a href="../bubble-shooter/">Bubble Shooter</a>
+        <a href="../starassault/">Star Assault</a>
+        <a href="../fruitrainkids/">Fruit Rain Kids</a>
+        <a href="mailto:gameslittlejoy@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>
