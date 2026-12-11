@@ -57,7 +57,7 @@
 
   <h1>Privacy Policy for Army Surge</h1>
   <p class="meta">Applies to the Android app <strong>Army Surge: Zombie Siege</strong> (package <code>com.littlejoygames.armysurge</code>).<br>
-  Last updated: 1 December 2026</p>
+  Last updated: 11 December 2026</p>
 
   <p>Army Surge is a single-player arcade game. There is no account, no login, no chat and no
   social feature, and the game has no backend server of its own. This policy explains the data
@@ -86,7 +86,7 @@
     <li>Daily reward, lucky spin, daily goals, daily challenge and game mode records (such as your best Endless stage)</li>
     <li>Which menu features you have unlocked and opened</li>
     <li>Statistics such as zombies defeated and your biggest army</li>
-    <li>Music, sound, vibration and HD effects settings</li>
+    <li>Music, sound, vibration, HD effects and reminder settings</li>
     <li>Counters used to pace ads and daily limits, such as how many rewarded ads you watched today</li>
   </ul>
   <p>Uninstalling the app removes its on-device copy. If Android backup is enabled, Google may
@@ -121,12 +121,20 @@
 
   <p>We do not ask for or receive your name, email address, phone number, contacts, photos, files
   or precise GPS location. The app uses internet and network-state access for ads, vibration for
-  gameplay feedback, and the advertising ID permission for advertising. It does not request
-  camera, microphone, location, storage or notification permissions.</p>
+  gameplay feedback, and the advertising ID permission for advertising. From version 2.2.0 it also
+  uses the notification permission for optional reminders, described below. It does not request
+  camera, microphone, location or storage permissions.</p>
 
   <p>Google's handling of this data is described in
   <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites or apps that use our services</a>
   and in the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</p>
+
+  <h2>Reminder notifications</h2>
+  <p>From version 2.2.0, Army Surge can send reminders, for example when your gold mine is full or
+  your daily reward or daily challenge is ready. On Android 13 and later they appear only if you
+  allow notifications. Reminders are scheduled on your device by the game itself; we do not use a
+  push messaging service. You can turn them off at any time through <em>Settings &rarr;
+  Reminders</em> inside the game or in your device's notification settings.</p>
 
   <h2>Analytics and crash reporting</h2>
   <p>From version 2.1.1, Army Surge uses <strong>Google Firebase Analytics</strong> and
@@ -136,7 +144,8 @@
   <ul>
     <li><strong>Gameplay events:</strong> screens opened, levels started and finished (level number,
     game mode, whether it was won, how long it took, army size, stars and where a lost run ended),
-    which power was picked, and which menu features were unlocked and opened.</li>
+    levels you leave early, daily rewards claimed, which power was picked, which menu features were
+    unlocked and opened, and whether reminders are allowed.</li>
     <li><strong>In-game economy events:</strong> coins and gems earned and spent, upgrades and base
     buildings bought, and gold-mine collections. These are virtual currencies with no real-world value
     and cannot be bought with money.</li>
@@ -145,8 +154,8 @@
     prompt.</li>
     <li><strong>Crash reports:</strong> the stack trace, device model and OS version, and a short note
     of what the game was doing.</li>
-    <li>Two <strong>progress values</strong> attached to those events: your campaign level and your
-    base level.</li>
+    <li>Three <strong>values</strong> attached to those events: your campaign level, your base level
+    and the app version.</li>
     <li>A <strong>Firebase app instance ID</strong>, which groups events into sessions. It is not your
     name, email or account, and it resets if you reinstall the game or clear its data.</li>
   </ul>
